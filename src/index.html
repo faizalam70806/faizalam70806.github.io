@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faiz Alam (Ryvex): Dynamics 365 F&amp;O extensions and AI agents</title>
+<meta name="description" content="Portfolio of Faiz Alam, a final-year CSE (Data Science) student who builds Dynamics 365 F&amp;O extensions and AI agents for supply chain work.">
+<meta name="theme-color" content="#fbfaf5">
+<link rel="canonical" href="{{site}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ryvex">
+<meta property="og:url" content="{{site}}">
+<meta property="og:title" content="Faiz Alam (Ryvex)">
+<meta property="og:description" content="Dynamics 365 F&amp;O extensions and AI agents for supply chain work. Code does the maths, a person approves.">
+<meta property="og:image" content="{{site}}preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The word Ryvex in five coloured pencils on squared paper, Luffy looking out of the V, and drawings of an anvil, a gauge, a boat, a train and a racing car">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preload" href="fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { if (localStorage.theme === 'night') document.documentElement.classList.add('dark') } catch {}</script>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#xforge">Skip to the projects</a>
+<i class="start" aria-hidden="true"></i>
+<header class="top">
+  <a class="mark" href="#top">{{mark}}<span>Ryvex</span></a>
+  <nav aria-label="Main">
+    <a href="#xforge">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button type="button" class="how-switch" role="switch" aria-checked="false">How it works</button>
+    <button type="button" class="theme">Night</button>
+  </nav>
+  <div class="voyage" aria-hidden="true"><i class="route"></i><i class="trip"><i class="ship"></i></i></div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Introduction">
+  <div class="desk">
+    <h1><span class="sr">Ryvex, the portfolio of Faiz Alam</span><span class="word" aria-hidden="true">{{word}}</span></h1>
+    <canvas class="drawing" aria-hidden="true"></canvas>
+    <ul class="pencils" aria-label="Pencils to draw on the page">{{pencils}}</ul>
+  </div>
+
+  <div class="lead">
+    <p class="who">I’m Faiz Alam. I build Dynamics 365 F&amp;O extensions and AI agents for supply chain work.</p>
+    <p class="how">Code does the maths, a person approves.</p>
+    <p class="go"><a class="button" href="https://www.linkedin.com/in/1alamfaiz/">Message me on LinkedIn</a></p>
+    <p class="hint">Pull Luffy’s fist onto a poster to open it. Or take a pencil and draw.</p>
+    <p class="note">The arm is a rubber band that a script draws: the longer, the thinner. Each drawing is three pictures that take turns, so it trembles like a cartoon. Your own strokes are small grains of colour on a canvas, and nobody saves them.</p>
+    <p class="tools"><button type="button" class="sound" aria-pressed="false">Sound</button><button type="button" class="tidy" hidden>Tidy up</button><button type="button" class="rub" hidden>Rub it out</button></p>
+  </div>
+
+  <ul class="sheets" aria-label="Main projects">{{sheets}}
+  </ul>
+  <ul class="toys" aria-label="Pieces of the projects">{{toys}}
+  </ul>
+  <svg class="arm" aria-hidden="true"><defs><pattern id="skin" width="240" height="240" patternUnits="userSpaceOnUse"><path fill="#f6c797" d="M0 0h240v240H0z"/><image href="img/hatch.webp" width="240" height="240"/></pattern></defs><path/><path style="stroke:url(#skin)"/></svg>
+  <button type="button" class="luffy" aria-label="Luffy stretches his arm"><i class="smile"></i><i class="shout"></i><b></b><b></b></button>
+  <img class="fist" src="img/fist.webp" width="182" height="154" alt="" draggable="false">
+  <p class="says" role="status"></p>
+</section>
+
+<section class="big" id="xforge" aria-labelledby="xforge-name">
+  <div class="big-text">
+    <h2 id="xforge-name">XFORGE++</h2>
+    <p class="what">X++ is the language of Dynamics 365 Finance and Operations, and running it normally needs an expensive environment. Here you write it in the browser and press Run.</p>
+    <div class="steps" role="tablist" aria-label="What you can do in XFORGE++" aria-orientation="vertical">{{tabs}}</div>
+    <p class="go"><a class="button" href="{{live}}">Open XFORGE++</a><a class="plain" href="{{code}}">See the code</a></p>
+  </div>
+  <div class="window">{{panels}}</div>
+  <p class="note">These pictures are not mock-ups. A script opens the live page, types this program and takes them.</p>
+  <dl class="facts">
+    <div><dt>Checked against the real compiler</dt><dd>743 of 817 X++ snippets give the same result. The other 74 are left out, each with a written reason.</dd></div>
+    <div><dt>Built with</dt><dd>TypeScript, the Monaco editor and an engine of its own that runs in a Web Worker.</dd></div>
+    <div><dt>Its limit</dt><dd>A learning tool, not Microsoft’s compiler. Code that runs here must still be compiled in F&amp;O.</dd></div>
+  </dl>
+</section>
+
+<section class="big flip" id="studio" aria-labelledby="studio-name">
+  <div class="window still"><img src="img/studio.webp" width="1700" height="1000" alt="{{studioAlt}}" loading="lazy" decoding="async"></div>
+  <div class="big-text">
+    <h2 id="studio-name">XFORGE Studio</h2>
+    <p class="what">The next step after XFORGE++: design tables, forms, queries and security roles, build, synchronize and start, the way it is done in Visual Studio.</p>
+    <p class="what">Its schema explorer knows the names of 6,023 F&amp;O tables with 66,304 fields, and finds the shortest path between two tables.</p>
+    <p class="what small">Built with TypeScript. Studio is new: views and data entities are not there yet, and nobody has built its files in F&amp;O.</p>
+    <p class="go"><a class="button" href="{{studioLive}}">Open XFORGE Studio</a><a class="plain" href="{{studioCode}}">See the code</a></p>
+  </div>
+</section>
+
+<section class="night" id="process" aria-labelledby="process-name">
+  <div class="night-head">
+    <h2 id="process-name">One breakdown, four projects</h2>
+    <p>A machine leaks air. Someone writes a work order, the part is short, and the delivery is late. Each project takes one step of that story. In every agent, a person approves and nothing is sent by itself.</p>
+  </div>
+  <ol class="process">{{process}}
+  </ol>
+</section>
+
+<section class="pair" aria-labelledby="pair-name">
+  <h2 id="pair-name">More for F&amp;O developers</h2>
+  <div class="two">{{pair}}
+  </div>
+</section>
+
+<section class="all" id="all" aria-labelledby="all-name">
+  <h2 id="all-name">All projects</h2>
+  <div class="filters" role="group" aria-label="Show">{{filters}}</div>
+  <p class="status" role="status">Eight of these run in your browser.</p>
+  <p class="note">When this list comes into view, your browser asks each live page if it is there. A page that does not answer gets a red dot.</p>
+  <table>
+    <thead class="sr"><tr><th scope="col">Name</th><th scope="col">What it does</th><th scope="col">Built with</th><th scope="col">Links</th></tr></thead>{{all}}
+  </table>
+</section>
+
+<section class="skills" id="skills" aria-labelledby="skills-name">
+  <h2 id="skills-name">Skills, and where to see them</h2>
+  <dl>{{skills}}
+  </dl>
+</section>
+<section class="hold" aria-label="Loot to play with">
+  <p class="hold-text"><span class="found">Now throw them around. Tap a coin to see where I use it.</span> <button type="button" class="shake">Shake the ship</button></p>
+  <p class="note">Every coin is a circle with a weight. A small script works out each push, 240 times a second, and sleeps when nothing moves. On a phone that allows it, you can tilt the ship.</p>
+  <div class="pit" aria-hidden="true">{{coins}}</div>
+</section>
+
+<section class="about" id="about" aria-labelledby="about-name">
+  <h2 id="about-name">About me</h2>
+  <div>
+    <p class="first">I’m a final-year B.Tech student in Computer Science (Data Science). I graduate in July 2027.</p>
+    <p>Running X++ normally needs an expensive environment, and I have none. So I built XFORGE++, where anyone can write X++ in a browser and run it.</p>
+    <p>My projects say what does not work yet, next to what does. If the X++ has not been compiled or an alarm was false, you read it on the first screen.</p>
+    <p>AI coding tools help me write code and text. The ideas and the decisions are mine.</p>
+  </div>
+</section>
+</main>
+
+<footer class="end" id="contact">
+  <div class="end-text">
+    <h2>Let’s talk</h2>
+    <p class="who">I’m open to ERP and Dynamics 365 F&amp;O internships and junior roles.</p>
+    <p class="go"><a class="button" href="https://www.linkedin.com/in/1alamfaiz/">Message me on LinkedIn</a><a class="plain" href="https://github.com/faizalam70806">GitHub</a><a class="plain" href="https://x.com/Ryvex786">X</a></p>
+  </div>
+  <p class="credit">Luffy is a character from One Piece by Eiichiro Oda. This is a fan’s personal page, not an official one, and the drawings are made for it.</p>
+  <div class="sea" aria-hidden="true"><i class="sun"></i><i class="wave back"></i><div class="sail"><i class="ship"></i></div><i class="wave front"></i></div>
+</footer>
+
+<div class="peek" aria-hidden="true" hidden><img alt="" width="440" height="260"></div>
+<button type="button" class="ask" aria-haspopup="dialog">Ask me<span class="long"> something</span></button>
+<dialog class="guide" aria-labelledby="guide-name">
+  <div class="guide-head"><h2 id="guide-name">Ask me something</h2><button type="button" class="close">Close</button></div>
+  <p class="guide-kind">Ready answers, no chatbot.</p>
+  <div class="talk" role="log" aria-live="polite"></div>
+  <div class="questions">{{questions}}</div>
+  <form><label class="sr" for="question">Your question</label><input id="question" autocomplete="off" placeholder="Type a question"><button type="submit" class="button">Ask</button></form>
+</dialog>
+<script type="application/json" id="answers">{{answers}}</script>
+</body>
+</html>

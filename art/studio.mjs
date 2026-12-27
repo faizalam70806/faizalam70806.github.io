@@ -1,0 +1,32 @@
+// Takes a real picture of the table explorer of XFORGE Studio. Needs the browser starter of ~/Projects/project-videos.
+// Run: node art/studio.mjs <out folder>
+import { writeFile, mkdir } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { setTimeout as sleep } from 'node:timers/promises';
+const { openBrowser } = await import(`${homedir()}/Projects/project-videos/kit/browser.mjs`);
+const out = process.argv[2];
+await mkdir(out, { recursive: true });
+const browser = await openBrowser(`${out}/profile`);
+setTimeout(() => { console.log('gave up'); process.exit(1); }, 32000).unref();
+const p = await browser.newPage();
+await p.send('Page.enable'); await p.send('Runtime.enable');
+await p.send('Emulation.setDeviceMetricsOverride', { width: 1360, height: 800, deviceScaleFactor: 1.25, mobile: false });
+await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
+await p.send('Emulation.setFocusEmulationEnabled', { enabled: true });
+const shoot = async (name) => { await writeFile(`${out}/${name}.png`, Buffer.from((await p.send('Page.captureScreenshot', { format: 'png' })).data, 'base64')); console.log(name); };
+const read = () => p.evaluate(`document.body.innerText.replace(/\\s+/g, ' ').slice(0, 900)`);
+await p.send('Page.navigate', { url: 'https://faizalam70806.github.io/xforge-studio/studio/' });
+await sleep(3500);
+await p.evaluate(`[...document.querySelectorAll('button')].find((b) => b.textContent.includes('Explore the F&O tables')).click()`);
+await sleep(3000);
+const field = await p.evaluate(`(() => { const e = [...document.querySelectorAll('input')].filter((i) => i.offsetParent); e.at(-1)?.focus(); return e.map((i) => i.placeholder || i.type).join(' | '); })()`);
+console.log('inputs:', field);
+await p.send('Input.insertText', { text: 'PurchLine' });
+await sleep(1800);
+await shoot('studio-1'); console.log(await read());
+const hit = await p.evaluate(`(() => { const e = [...document.querySelectorAll('button, a, [role=option], [role=treeitem], li, td')].filter((e) => e.offsetParent && /^PurchLine\\b/.test(e.textContent.trim())); e[0]?.click(); return e.length; })()`);
+console.log('hits', hit);
+await sleep(1800);
+await shoot('studio-2'); console.log(await read());
+await browser.close();
+process.exit(0);
