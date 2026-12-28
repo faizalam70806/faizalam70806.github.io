@@ -31,7 +31,7 @@
     if (audio?.state === 'running') SOUND[kind]?.(k);
   }
   function hear(on) {
-    soundSwitch.setAttribute('aria-pressed', on); soundSwitch.textContent = on ? 'Sound is on' : 'Sound';
+    soundSwitch.setAttribute('aria-pressed', on); soundSwitch.title = on ? 'Mute' : 'Enable sound';
     try { localStorage.sound = on ? 'on' : 'off'; } catch {}
     if (!on) { audio?.suspend(); return; }
     if (!audio) {
@@ -120,8 +120,8 @@
     return r;
   }
 
-  // Sheets and drawings follow the hand on a spring, stretch on the way, and stay where they are dropped.
-  const hero = document.querySelector('.hero'), tidy = document.querySelector('.tidy'), loose = [];
+  // Sketchbook drawings follow the hand on a spring, stretch on the way, and stay where they are dropped.
+  const hero = document.querySelector('.hero'), playground = document.querySelector('.playground'), tidy = document.querySelector('.tidy'), loose = [];
   function follow(el, area, tilt = 0) {
     const r = { el, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, held: false };
     let from = null, pulled = false, box;
@@ -149,7 +149,7 @@
       r.ty = Math.min(Math.max(e.clientY - from.y, box.top), box.bottom);
       wake(r);
     });
-    const release = () => { if (r.held) feel('drop'); from = null; r.held = false; if (pulled && area === hero) tidy.hidden = false; };
+    const release = () => { if (r.held) feel('drop'); from = null; r.held = false; if (pulled && area === playground) tidy.hidden = false; };
     el.addEventListener('pointerup', release);
     el.addEventListener('pointercancel', release);
     el.addEventListener('click', (e) => { if (pulled && e.detail) { e.preventDefault(); e.stopImmediatePropagation(); pulled = false; } });
@@ -158,8 +158,7 @@
     return r;
   }
   function goHome(which) { for (const r of which) if (r.tx || r.ty) { r.tx = r.ty = 0; wake(r); } }
-  const sheets = [...document.querySelectorAll('.sheet')].map((el) => follow(el, hero, parseFloat(getComputedStyle(el.closest('li')).rotate) * Math.PI / 180 || 0));
-  tidy.addEventListener('click', () => { goHome(loose); tidy.hidden = true; quiet(); sheets[0].el.focus({ preventScroll: true }); });
+  tidy.addEventListener('click', () => { goHome(loose); tidy.hidden = true; quiet(); playground.querySelector('.pencil').focus({ preventScroll: true }); });
   let width = innerWidth;
   addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; goHome(loose); tidy.hidden = true; quiet(); }); // a phone changes its height all the time
 
@@ -168,12 +167,12 @@
   function quiet() { says.textContent = ''; }
   function speak(el, text) {
     quiet(); void says.offsetWidth; says.textContent = text;
-    const h = hero.getBoundingClientRect(), t = el.getBoundingClientRect();
+    const h = playground.getBoundingClientRect(), t = el.getBoundingClientRect();
     const left = Math.min(Math.max(t.left - h.left + t.width * 0.3, 12), h.width - says.offsetWidth - 12), above = t.top - h.top - says.offsetHeight + 6;
     says.style.left = `${left}px`; says.style.top = `${above < 66 ? t.bottom - h.top + 4 : above}px`;
   }
   for (const el of document.querySelectorAll('.toy')) {
-    follow(el, hero);
+    follow(el, playground);
     el.addEventListener('pointerdown', quiet);
     el.addEventListener('click', () => {
       el.classList.remove('play'); void el.offsetWidth; el.classList.add('play');
@@ -183,7 +182,7 @@
   }
 
   // A letter hangs from its upper edge and gets longer.
-  const letters = [];
+
   for (const el of document.querySelectorAll('.letter')) {
     const letter = rubber(el, {
       stiff: 300, damp: 9, most: 300,
@@ -192,92 +191,201 @@
         el.style.transform = `skewX(${-Math.atan2(x, el.offsetHeight * long)}rad) scale(${1 / Math.sqrt(long)}, ${long})`;
       },
     });
-    letters.push(letter);
+
     el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !e.buttons && !letter.held) { letter.vy += 420; wake(letter); } });
   }
 
-  // ---- Luffy. The fist follows the hand, the arm gets longer and thinner, and a poster that is hit opens.
-  const luffy = document.querySelector('.luffy'), arm = document.querySelector('.arm'), [edge, skin] = arm.querySelectorAll('path:not(pattern path)');
-  const fist = { el: document.querySelector('.fist'), x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, held: false, stiff: 0 };
-  let home = null, clicks = [], next = 0;
-  function measure() { // where the fist lies when nobody pulls, and where the arm begins
-    const h = hero.getBoundingClientRect(), l = luffy.getBoundingClientRect(), f = fist.el;
-    home = { x: f.offsetLeft + f.offsetWidth / 2, y: f.offsetTop + f.offsetHeight / 2, sx: l.left - h.left + l.width * 0.62, sy: l.top - h.top + l.height * 0.9, w: f.offsetWidth };
+  // The board and index use the same URLs. Keep the current set on Back.
+  const sheets = [...document.querySelectorAll('.sheet')].map(el => ({ el }));
+  const small = matchMedia('(max-width:860px)');
+  const count = document.querySelector('.count');
+  let start = 0;
+  try { start = Number(sessionStorage.posterStart) || 0; } catch {}
+  function showPosters(direction = 0) {
+    const n = small.matches ? 2 : 4;
+    start = ((Math.floor(start / n) + direction) * n + sheets.length) % sheets.length;
+    sheets.forEach(({el}, i) => { el.parentElement.hidden = i < start || i >= start + n; });
+    count.textContent = `${start / n + 1} / ${sheets.length / n}`;
+    try { sessionStorage.posterStart = start; } catch {}
   }
-  fist.step = (h) => {
-    const k = fist.held ? 700 : 240, c = fist.held ? 38 : 10;
-    fist.vx += (k * (fist.tx - fist.x) - c * fist.vx) * h; fist.x += fist.vx * h;
-    fist.vy += (k * (fist.ty - fist.y) - c * fist.vy) * h; fist.y += fist.vy * h;
-    return !fist.held && Math.hypot(fist.x, fist.y) < 0.6 && Math.hypot(fist.vx, fist.vy) < 14;
+  showPosters();
+  small.addEventListener('change', () => showPosters());
+  for (const button of document.querySelectorAll('[data-dir]'))
+    button.addEventListener('click', () => showPosters(Number(button.dataset.dir)));
+
+  const captain = document.querySelector('.captain');
+  const luffy = captain.querySelector('.luffy');
+  const fist = captain.querySelector('.fist');
+  const arm = document.querySelector('.arm');
+  const pow = document.querySelector('.pow');
+  const [edge, skin, speed] = arm.querySelectorAll(':scope > path');
+  const shade = arm.querySelector('#skin');
+  const board = document.querySelector('.board');
+  let drag = null, busy = false, aim = null, flight = 0, timer;
+  const relative = (x,y) => {
+    const h = hero.getBoundingClientRect();
+    return { x:x - h.left, y:y - h.top };
   };
-  fist.draw = () => {
-    const far = Math.hypot(fist.x, fist.y), big = 1 + Math.min(far / 260, 0.9), turn = far > 4 ? (Math.atan2(fist.y, fist.x) + Math.PI / 2) * Math.min(far / 90, 1) : 0;
-    fist.el.style.transform = `translate(${fist.x}px, ${fist.y}px) rotate(${turn}rad) scale(${big})`;
-    arm.style.visibility = far < 8 ? 'hidden' : '';
-    const x = home.x + fist.x, y = home.y + fist.y, slack = Math.max(0, 60 - far * 0.12), wide = Math.max(9, home.w * 0.62 / (1 + far / 700));
-    const d = `M${home.sx} ${home.sy}Q${(home.sx + x) / 2 + fist.vy * 0.03} ${(home.sy + y) / 2 + slack - fist.vx * 0.03} ${x} ${y}`;
-    edge.setAttribute('d', d); skin.setAttribute('d', d); edge.style.strokeWidth = `${wide + 5}px`; skin.style.strokeWidth = `${wide}px`;
-  };
-  arm.style.visibility = 'hidden';
-  function strike(r, open) {
-    const b = r.el.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, l = r.el.closest('li');
-    feel('hit'); burst(x, y, 12);
-    r.vx += 900 * Math.sign(fist.x || 1); r.vy += 700; wake(r);
-    l.classList.remove('struck'); void l.offsetWidth; l.classList.add('struck');
-    for (const o of letters) { o.vy += 500 + Math.random() * 500; wake(o); }
-    if (open) setTimeout(() => r.el.click(), 480);
+  function home() {
+    const b = captain.getBoundingClientRect();
+    return { ...relative(b.left + b.width * .18, b.top + b.height * .59), w:b.width };
   }
-  function letGo() { fist.held = false; fist.tx = fist.ty = 0; luffy.classList.remove('pull'); wake(fist); }
-  function gear() { hero.classList.add('gear'); feel('drum'); speak(luffy, 'You found it. Listen to the drums.'); setTimeout(() => hero.classList.remove('gear'), 5200); }
-  function pull(el) {
-    let from = null, pulled = false;
-    el.addEventListener('pointerdown', (e) => { pulled = false; if (e.button || calm.matches) return; measure(); from = { x: e.clientX, y: e.clientY }; el.setPointerCapture(e.pointerId); quiet(); });
-    el.addEventListener('pointermove', (e) => {
-      if (!from) return;
-      if (!pulled) { if (Math.hypot(e.clientX - from.x, e.clientY - from.y) < 6) return; pulled = fist.held = true; luffy.classList.add('pull'); feel('tick'); }
-      fist.tx = e.clientX - from.x; fist.ty = e.clientY - from.y;
-      wake(fist);
-    });
-    el.addEventListener('pointerup', (e) => {
-      if (!from) return;
-      from = null;
-      if (!pulled) return;
-      const hit = sheets.find((r) => { const b = r.el.getBoundingClientRect(); return e.clientX > b.left && e.clientX < b.right && e.clientY > b.top && e.clientY < b.bottom; });
-      if (hit) strike(hit, true); else feel('boing');
-      letGo();
-    });
-    el.addEventListener('pointercancel', () => { if (from) { from = null; letGo(); } });
-    el.addEventListener('dragstart', (e) => e.preventDefault());
-    el.addEventListener('click', (e) => {
-      if (pulled && e.detail) { pulled = false; return; }
-      if (hero.classList.contains('gear')) return;
-      const now = performance.now(); clicks = [...clicks.filter((t) => now - t < 4000), now];
-      if (clicks.length >= 5 && !calm.matches) { clicks = []; return gear(); }
-      const r = sheets[next++ % sheets.length];
-      speak(luffy, `That one is ${r.el.querySelector('.name').textContent}. Pull my fist onto a poster to open it.`);
-      if (calm.matches || fist.held) return;
-      measure(); // a punch of his own
-      const h = hero.getBoundingClientRect(), b = r.el.getBoundingClientRect();
-      if (b.top > innerHeight) return;
-      fist.tx = b.left - h.left + b.width / 2 - home.x; fist.ty = b.top - h.top + b.height / 2 - home.y; fist.held = true; luffy.classList.add('pull'); wake(fist);
-      setTimeout(() => { strike(r, false); letGo(); }, 230);
-    });
+  function drawPunch(origin, point, bend) {
+    const dx = point.x - origin.x, dy = point.y - origin.y;
+    const distance = Math.hypot(dx,dy), k = Math.min(1,distance / 125);
+    const width = origin.w * .21 / (1 + distance / 1100);
+    const angle = Math.atan2(-dx, Math.max(1,dy)) * .57 * k;
+    fist.style.transform = `translate(${dx}px,${dy}px) rotate(${angle}rad) scale(${1 + k*.22})`;
+    captain.classList.toggle('stretch', distance > 6);
+    // Keep the sleeve fixed. Rotate the light across the forearm as the aim changes.
+    const x = origin.x + origin.w*.048, y = origin.y + origin.w*.042;
+    const length = Math.hypot(point.x-x,point.y-y) || 1;
+    const nx = (point.y-y)/length, ny = (x-point.x)/length;
+    const streak = offset => {
+      const u = nx * width * offset, v = ny * width * offset;
+      return `M${x+u} ${y+v} Q${(x+point.x)/2+u+bend*nx} ${(y+point.y)/2+v+bend*ny} ${point.x+u} ${point.y+v}`;
+    };
+    for (const line of [edge,skin]) line.setAttribute('d',streak(0));
+    for (const [key,val] of Object.entries({x1:x-nx*width/2,y1:y-ny*width/2,x2:x+nx*width/2,y2:y+ny*width/2}))
+      shade.setAttribute(key,val);
+    speed.setAttribute('d',[.37,.4,-.42,-.3,.27].map(streak).join(' '));
+    edge.style.strokeWidth = width + 6;
+    skin.style.strokeWidth = width;
   }
-  pull(luffy); pull(fist.el);
-  // His eyes follow the hand.
-  const eyes = [...luffy.querySelectorAll('b')];
-  let looks = false;
-  addEventListener('pointermove', (e) => {
-    if (looks || calm.matches || hero.classList.contains('away')) return;
-    looks = true;
-    requestAnimationFrame(() => {
-      looks = false;
-      const b = luffy.getBoundingClientRect(), dx = e.clientX - b.left - b.width / 2, dy = e.clientY - b.top - b.height * 0.68, d = Math.hypot(dx, dy) || 1, m = b.width * 0.022 * Math.min(1, d / 60);
-      for (const eye of eyes) eye.style.translate = `${dx / d * m}px ${dy / d * m}px`;
-    });
-  }, { passive: true });
-  let typed = '';
-  addEventListener('keydown', (e) => { if (e.target.matches('input') || e.key.length > 1) return; typed = (typed + e.key.toLowerCase()).slice(-4); if (typed === 'gear' && !calm.matches) { scrollTo({ top: 0 }); gear(); } });
+  function target(el) {
+    if (aim === el) return;
+    aim?.classList.remove('target');
+    aim = el;
+    aim?.classList.add('target');
+    if (aim) feel('tick');
+  }
+  function reset() {
+    cancelAnimationFrame(flight);
+    clearTimeout(timer);
+    captain.classList.remove('stretch');
+    fist.style.transform = '';
+    for (const line of [edge,skin,speed]) line.removeAttribute('d');
+    board.querySelector('.struck')?.classList.remove('struck');
+    target(null);
+    drag = null;
+    busy = false;
+  }
+  addEventListener('pageshow',reset);
+  addEventListener('pagehide',reset);
+  function launch(el, from) {
+    if (busy) return;
+    if (calm.matches) { location.assign(el.href); return; }
+    busy = true;
+    const b = el.getBoundingClientRect();
+    const cx = b.left + b.width/2;
+    const cy = Math.max(96, Math.min(innerHeight - 50, b.top + b.height * .45));
+    const end = relative(cx,cy);
+    const origin = home(), begin = from || origin;
+    const started = performance.now(), time = from ? 105 : 285;
+    const hit = () => {
+      feel('hit'); burst(cx,cy,16);
+      el.parentElement.classList.add('struck');
+      pow.style.left = end.x+'px';
+      pow.style.top = end.y+'px';
+      pow.animate([{opacity:0,scale:.35},{opacity:1,scale:1.2,offset:.22},{opacity:1,scale:1,offset:.75},{opacity:0,scale:1.4}],{duration:360});
+      timer = setTimeout(() => { reset(); location.assign(el.href); }, 320);
+    };
+    function frame(now) {
+      const t = Math.min(1,Math.max(0,(now-started)/time));
+      const f = from ? t : t*t*(2-t);
+      drawPunch(origin,{x:begin.x + (end.x-begin.x)*f, y:begin.y + (end.y-begin.y)*f}, -45*Math.sin(Math.PI*t));
+      if (t < 1) flight = requestAnimationFrame(frame);
+      else hit();
+    }
+    flight = requestAnimationFrame(frame);
+  }
+  for (const {el} of sheets) el.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || calm.matches) return;
+    e.preventDefault();
+    launch(el);
+  });
+  function pick(x,y) {
+    return sheets.find(({el}) => {
+      const b = el.getBoundingClientRect();
+      return b.width && x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
+    })?.el;
+  }
+  function rebound(point) {
+    const start = performance.now(), origin = home();
+    feel('boing');
+    busy = true;
+    function tick(now) {
+      const t = Math.max(0,(now-start)/520);
+      if (t >= 1) return reset();
+      const k = Math.cos(t*9)*Math.exp(-5*t);
+      drawPunch(origin,{x:origin.x+(point.x-origin.x)*k,y:origin.y+(point.y-origin.y)*k},k*20);
+      flight = requestAnimationFrame(tick);
+    }
+    flight = requestAnimationFrame(tick);
+  }
+  let suppressClick = false;
+  captain.addEventListener('pointerdown', e => {
+    if (busy || drag || e.button || !e.isPrimary) return;
+    suppressClick = false;
+    if (calm.matches) return;
+    drag = {id:e.pointerId,x:e.clientX,y:e.clientY};
+    e.target.setPointerCapture(e.pointerId);
+  });
+  captain.addEventListener('pointermove', e => {
+    if (e.pointerId !== drag?.id) return;
+    if (!drag.point && Math.hypot(e.clientX-drag.x,e.clientY-drag.y) < 7) return;
+    // On short screens make the posters reachable without lifting the finger.
+    const top = board.getBoundingClientRect().top;
+    if (e.clientY > innerHeight - 70 && top > innerHeight - 260)
+      scrollBy({top:top - innerHeight + 260,behavior:'instant'});
+    drag.point = relative(e.clientX,e.clientY);
+    drawPunch(home(),drag.point,15);
+    target(pick(e.clientX,e.clientY));
+  });
+  captain.addEventListener('pointerup', e => {
+    if (e.pointerId !== drag?.id) return;
+    const {point} = drag;
+    drag = null;
+    if (!point) return;
+    suppressClick = true;
+    const el = pick(e.clientX,e.clientY);
+    target(null);
+    if (el) launch(el,point);
+    else rebound(point);
+  });
+  captain.addEventListener('pointercancel',reset);
+  captain.addEventListener('click', e => {
+    if (suppressClick && e.detail || busy) return;
+    const visible = sheets.filter(({el}) => !el.parentElement.hidden);
+    const {el} = visible[Math.floor(Math.random()*visible.length)];
+    if (el.getBoundingClientRect().top >= innerHeight - 50) {
+      board.scrollIntoView({behavior:'instant',block:'center'});
+    }
+    launch(el);
+  });
+
+  const toggle = document.querySelector('.menu-toggle'), menu = document.querySelector('#menu');
+  function expand(open) {
+    menu.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',String(open));
+  }
+  toggle.addEventListener('click', () => expand(!menu.classList.contains('open')));
+  document.addEventListener('click', e => { if (!toggle.contains(e.target)) expand(false); });
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (menu.classList.contains('open')) { expand(false); toggle.focus(); }
+    if (drag || busy) reset();
+  });
+  const links = [...menu.querySelectorAll('a')];
+  function currentSection() {
+    const here = links.filter(link => document.querySelector(link.hash).getBoundingClientRect().top < innerHeight*.35).pop();
+    for (const link of links) {
+      if (link === here) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  addEventListener('scroll',currentSection,{passive:true});
+  currentSection();
 
   // ---- Posters lean towards the pointer, buttons come a little closer.
   for (const { el } of sheets) {
@@ -339,7 +447,7 @@
   function take(pencil) {
     colour = pencil?.dataset.colour ?? null;
     for (const p of pencils) p.setAttribute('aria-pressed', p === pencil);
-    hero.classList.toggle('holding', !!pencil);
+    playground.classList.toggle('holding', !!pencil);
     held.hidden = true;
     if (pencil) { size(); held.replaceChildren(pencil.firstElementChild.cloneNode()); document.body.append(held); }
   }
@@ -371,11 +479,11 @@
   });
   for (const type of ['pointerup', 'pointercancel']) pad.addEventListener(type, () => { from = null; });
   pad.addEventListener('pointerleave', () => { held.hidden = true; });
-  rub.addEventListener('click', () => { ink.clearRect(0, 0, pad.width, pad.height); rub.hidden = true; hero.querySelector('.pencil').focus({ preventScroll: true }); });
+  rub.addEventListener('click', () => { ink.clearRect(0, 0, pad.width, pad.height); rub.hidden = true; playground.querySelector('.pencil').focus({ preventScroll: true }); });
 
   // ---- Day and night. The new light opens as a circle from the button.
   const theme = document.querySelector('.theme');
-  const name = () => { theme.textContent = root.classList.contains('dark') ? 'Day' : 'Night'; };
+  const name = () => { theme.setAttribute('aria-pressed',root.classList.contains('dark')); };
   name();
   theme.addEventListener('click', () => {
     const turn = () => { const dark = root.classList.toggle('dark'); try { localStorage.theme = dark ? 'night' : 'day'; } catch {} name(); };
@@ -577,3 +685,4 @@
     input.value = '';
   });
 })();
+
