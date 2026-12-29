@@ -1,36 +1,36 @@
-# Ryvex · Faiz Alam
+# Ryvex, my portfolio
 
-[Visit the portfolio](https://faizalam70806.github.io/)
+**Live: https://faizalam70806.github.io/**
 
-![Faiz Alam and the project bounty board](public/voyage-preview.jpg)
+A static page: HTML, CSS, a little JavaScript, and a build script without packages. You need Node.js 24.
 
-Pick a wanted poster, drag the fist onto it, or tap the captain for a surprise live demo. All eight posters are regular links with keyboard support. Reduced motion skips the attack. The full index includes source links for all 14 projects.
-
-The original coloured-pencil sketchbook lives below Skills. Pull the letters, draw with six pencils and rearrange the small illustrations. Erase clears the drawing. Tidy up restores the illustrations.
-
-## Run locally
-
-Use Node.js 24. No dependency install is needed.
-
-```sh
+```bash
 npm run dev
 ```
 
-Open http://localhost:4786. Run `npm run build` to produce `dist/`. The build checks internal references, duplicate IDs, image descriptions and the one-to-one match between demos and posters. GitHub Actions builds and publishes main using the existing Pages workflow.
+Then open http://localhost:4786. `npm run build` makes the finished page in `dist/` and stops if a link or a picture is missing. `SITE` in `build.mjs` is the address that link previews use.
 
-## Edit the portfolio
+`sh publish.sh` sends the last commit to GitHub, where `.github/workflows/pages.yml` builds and publishes it.
 
-| File | Contents |
+| Where | What |
 | --- | --- |
-| `src/more.mjs` | Project index, demo URLs, skills and case studies |
-| `src/projects.mjs` | Poster order and XFORGE++ walkthrough |
-| `public/img/bounty-*.webp` | Poster art, keyed by the preview IDs in more.mjs |
-| `src/index.html`, `src/style.css`, `src/main.js` | Page structure, responsive styling and interactions |
-| `src/play.mjs`, `src/art.mjs` | Sketchbook facts, guide answers and logo |
-| `art/drawings.mjs`, `art/flat.mjs`, `art/pencil.py` | Original pencil artwork pipeline |
+| `src/projects.mjs` | names, numbers and links of the projects, each from its README |
+| `src/index.html`, `src/style.css`, `src/main.js` | the page, its look and its motion |
+| `src/more.mjs` | the other projects, the full list and the skills |
+| `src/play.mjs` | the drawings to click, and the ready answers of the guide |
+| `src/art.mjs` | the logo |
+| `art/drawings.mjs` | the letters, drawings and pencils as flat shapes |
+| `art/flat.mjs`, `art/pencil.py` | colour those shapes in like coloured pencil, and make the paper |
+| `art/` | more scripts: they take the screenshots and check the page |
 
-## Credits
+The page looks like my racing game [Grand Prix](https://github.com/faizalam70806/grand-prix-pencil-racing): coloured pencil on squared paper. All drawings are made for this page.
 
-Luffy and One Piece are by Eiichiro Oda. This is an unofficial fan portfolio. The manga illustration adapts the original pencil mascot. AI tools helped produce the artwork and code.
+Luffy is a character from One Piece by Eiichiro Oda. This is a fan's personal page, not an official one. Pull his fist onto a poster to open it. The coins, the arm and the sounds are a few lines of plain JavaScript in `src/main.js`; a phone that can vibrate also buzzes.
 
-Fonts are served locally under the SIL Open Font License. [Gabarito](public/fonts/LICENSE-Gabarito.txt), [Patrick Hand](public/fonts/patrick-hand-OFL.txt), [Bangers](public/fonts/bangers-OFL.txt) and [Rye](public/fonts/rye-OFL.txt).
+To draw them again (Python with numpy, scipy and Pillow):
+
+```bash
+node art/flat.mjs /tmp/flat && python3 art/pencil.py /tmp/flat public/img
+```
+
+Fonts: Gabarito ([licence](public/fonts/LICENSE-Gabarito.txt)) and Patrick Hand ([licence](public/fonts/patrick-hand-OFL.txt)), both under the SIL Open Font License.

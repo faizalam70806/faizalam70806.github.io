@@ -5,96 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faiz Alam (Ryvex): Dynamics 365 F&amp;O extensions and AI agents</title>
 <meta name="description" content="Portfolio of Faiz Alam, a final-year CSE (Data Science) student who builds Dynamics 365 F&amp;O extensions and AI agents for supply chain work.">
-<meta name="theme-color" content="#fff3d7">
+<meta name="theme-color" content="#fbfaf5">
 <link rel="canonical" href="{{site}}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ryvex">
 <meta property="og:url" content="{{site}}">
 <meta property="og:title" content="Faiz Alam (Ryvex)">
 <meta property="og:description" content="Dynamics 365 F&amp;O extensions and AI agents for supply chain work. Code does the maths, a person approves.">
-<meta property="og:image" content="{{site}}voyage-preview.jpg">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image" content="{{site}}preview.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Faiz Alam’s portfolio with Luffy, a sailing ship and the project bounty board.">
+<meta property="og:image:alt" content="The word Ryvex in five coloured pencils on squared paper, Luffy looking out of the V, and drawings of an anvil, a gauge, a boat, a train and a racing car">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="preload" href="fonts/bangers.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <script>try { if (localStorage.theme === 'night') document.documentElement.classList.add('dark') } catch {}</script>
 <link rel="stylesheet" href="style.css">
 <script src="main.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#projects">Skip to the projects</a>
+<a class="skip" href="#xforge">Skip to the projects</a>
 <i class="start" aria-hidden="true"></i>
 <header class="top">
   <a class="mark" href="#top">{{mark}}<span>Ryvex</span></a>
-  <nav id="menu" aria-label="Main">
-    <a href="#top" aria-current="location">Home</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
+  <nav aria-label="Main">
+    <a href="#xforge">Projects</a>
     <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button type="button" class="how-switch" role="switch" aria-checked="false">How it works</button>
+    <button type="button" class="theme">Night</button>
   </nav>
-  <div class="actions">
-    <button type="button" class="sound" aria-label="Sound" title="Sound" aria-pressed="false">
-      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
-    </button>
-    <button type="button" class="theme" aria-label="Night mode" title="Night mode">
-      <svg viewBox="0 0 24 24"><path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/><g class="day"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg>
-    </button>
-    <a class="button chat" href="#contact">Let's talk <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Navigation"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
-  </div>
   <div class="voyage" aria-hidden="true"><i class="route"></i><i class="trip"><i class="ship"></i></i></div>
 </header>
 
 <main id="top">
-<section class="hero" aria-label="Introduction and live projects">
-  <div class="banner">
-    <div class="intro">
-      <p class="ahoy">Ahoy! I’m <svg viewBox="0 0 48 45" aria-hidden="true"><path fill="currentColor" d="M3 32 8 0l7 2-8 30zm10 3L34 5l6 5-24 27zm7 6 26-13 2 7-27 9Z"/></svg></p>
-      <h1>Faiz <em>Alam</em></h1>
-      <p class="bio">I build <strong>Dynamics 365 F&amp;O</strong> tools, AI agents and interactive worlds for the web.</p>
-      <div class="go">
-        <a class="button explore" href="#projects"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.5 7.5-3 6-6 3 3-6Z"/></svg> Explore projects</a>
-        <a class="button github" href="https://github.com/faizalam70806"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53V20c-3.06.67-3.7-1.3-3.7-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.42-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.57 5.15-5.02 5.43.4.34.75 1.01.75 2.04v2.87c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg> GitHub</a>
-      </div>
-    </div>
-    <div class="captain">
-      <button type="button" class="luffy" aria-label="Luffy’s Gum-Gum attack. Tap for a surprise demo or drag the fist onto a poster."></button>
-      <svg class="cuff" viewBox="0 0 1254 1254" aria-hidden="true">
-        <path fill="#dc2915" stroke="#150d0d" stroke-width="10" d="M99 945Q41 894 87 772Q116 622 303 574C460 525 492 652 471 745Q435 881 310 968Q179 1052 99 945Z"/>
-        <path fill="#350f0b" d="M258 953Q419 846 449 710Q457 819 355 915L421 876Q214 1108 93 905Z"/>
-        <path fill="#ff7b49" d="M127 730Q170 601 372 582Q207 623 127 730Z"/>
-        <path fill="#170e09" d="M131 729Q223 572 430 630Q244 610 131 729Z"/>
-      </svg>
-      <i class="fist" aria-hidden="true"></i>
-      <div class="hint">Drag my fist!<svg viewBox="0 0 90 60" aria-hidden="true"><path d="M3 7Q16 56 84 38M66 28l19 10-17 15"/></svg></div>
-    </div>
+<section class="hero" aria-label="Introduction">
+  <div class="desk">
+    <h1><span class="sr">Ryvex, the portfolio of Faiz Alam</span><span class="word" aria-hidden="true">{{word}}</span></h1>
+    <canvas class="drawing" aria-hidden="true"></canvas>
+    <ul class="pencils" aria-label="Pencils to draw on the page">{{pencils}}</ul>
   </div>
-  <div class="board" id="projects">
-    <div class="board-head">
-      <h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4 25 23M26 4 7 23M18 24l7-7m-11 7-7-7M23 22l5 5M9 22l-5 5M3 3l2 7L18 23l5-5L10 5Zm26 0-7 2-6 6 5 5 6-6Z"/></svg> Project bounties</h2>
-      <p>Tap a poster to launch its live demo.</p>
-      <div class="pages">
-        <button type="button" aria-label="Previous demos" data-dir="-1"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-        <span class="count" aria-live="polite"></span>
-        <button type="button" aria-label="Next demos" data-dir="1"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-      </div>
-    </div>
-    <ul class="sheets" aria-label="Live demos">{{sheets}}</ul>
-    <a href="#all" class="catalog">All {{count}} projects &amp; source code <span aria-hidden="true">↓</span></a>
+
+  <div class="lead">
+    <p class="who">I’m Faiz Alam. I build Dynamics 365 F&amp;O extensions and AI agents for supply chain work.</p>
+    <p class="how">Code does the maths, a person approves.</p>
+    <p class="go"><a class="button" href="https://www.linkedin.com/in/1alamfaiz/">Message me on LinkedIn</a></p>
+    <p class="hint">Pull Luffy’s fist onto a poster to open it. Or take a pencil and draw.</p>
+    <p class="note">The arm is a rubber band that a script draws: the longer, the thinner. Each drawing is three pictures that take turns, so it trembles like a cartoon. Your own strokes are small grains of colour on a canvas, and nobody saves them.</p>
+    <p class="tools"><button type="button" class="sound" aria-pressed="false">Sound</button><button type="button" class="tidy" hidden>Tidy up</button><button type="button" class="rub" hidden>Rub it out</button></p>
   </div>
-  <svg class="arm" aria-hidden="true"><defs>
-    <linearGradient id="skin" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ffe6b8"/><stop offset=".18" stop-color="#ffbf80"/><stop offset=".65" stop-color="#ffa85e"/>
-      <stop offset=".68" stop-color="#e67938"/><stop offset=".9" stop-color="#b85628"/><stop offset="1" stop-color="#612415"/>
-    </linearGradient>
-    <clipPath id="knuckles" clipPathUnits="objectBoundingBox">
-      <path d="M0 .61L.09 .47 .213 .415 .239 .418 .307 .461 Q.328 .473 .33 .515 Q.39 .58 .318 .621 L.306 .615 Q.284 .677 .245 .666 Q.22 .69 .199 .69 Q.197 .72 .162 .735 Q.095 .786 .031 .707Z"/>
-    </clipPath>
-    </defs><path/><path style="stroke:url(#skin)"/><path class="speed"/></svg>
-  <span class="pow" aria-hidden="true">BAM!</span>
+
+  <ul class="sheets" aria-label="Main projects">{{sheets}}
+  </ul>
+  <ul class="toys" aria-label="Pieces of the projects">{{toys}}
+  </ul>
+  <svg class="arm" aria-hidden="true"><defs><pattern id="skin" width="240" height="240" patternUnits="userSpaceOnUse"><path fill="#f6c797" d="M0 0h240v240H0z"/><image href="img/hatch.webp" width="240" height="240"/></pattern></defs><path/><path style="stroke:url(#skin)"/></svg>
+  <button type="button" class="luffy" aria-label="Luffy stretches his arm"><i class="smile"></i><i class="shout"></i><b></b><b></b></button>
+  <img class="fist" src="img/fist.webp" width="182" height="154" alt="" draggable="false">
+  <p class="says" role="status"></p>
 </section>
 
 <section class="big" id="xforge" aria-labelledby="xforge-name">
@@ -104,7 +73,7 @@
     <div class="steps" role="tablist" aria-label="What you can do in XFORGE++" aria-orientation="vertical">{{tabs}}</div>
     <p class="go"><a class="button" href="{{live}}">Open XFORGE++</a><a class="plain" href="{{code}}">See the code</a></p>
   </div>
-  <a class="window" href="{{live}}" aria-label="Launch XFORGE++">{{panels}}</a>
+  <div class="window">{{panels}}</div>
   <p class="note">These pictures are not mock-ups. A script opens the live page, types this program and takes them.</p>
   <dl class="facts">
     <div><dt>Checked against the real compiler</dt><dd>743 of 817 X++ snippets give the same result. The other 74 are left out, each with a written reason.</dd></div>
@@ -114,7 +83,7 @@
 </section>
 
 <section class="big flip" id="studio" aria-labelledby="studio-name">
-  <a class="window still" href="{{studioLive}}" aria-label="Launch XFORGE Studio"><img src="img/studio.webp" width="1700" height="1000" alt="{{studioAlt}}" loading="lazy" decoding="async"></a>
+  <div class="window still"><img src="img/studio.webp" width="1700" height="1000" alt="{{studioAlt}}" loading="lazy" decoding="async"></div>
   <div class="big-text">
     <h2 id="studio-name">XFORGE Studio</h2>
     <p class="what">The next step after XFORGE++: design tables, forms, queries and security roles, build, synchronize and start, the way it is done in Visual Studio.</p>
@@ -160,28 +129,6 @@
   <div class="pit" aria-hidden="true">{{coins}}</div>
 </section>
 
-<section class="sketch" aria-label="Interactive sketchbook">
-  <div class="sketch-head">
-    <p>Pick a pencil and draw on my sketchbook.</p>
-    <div class="tools">
-      <button type="button" class="how-switch" role="switch" aria-checked="false">How it works</button>
-      <button type="button" class="tidy" hidden>Tidy up</button>
-      <button type="button" class="rub" hidden>Erase</button>
-    </div>
-  </div>
-  <p class="note">Try stretching the letters or moving the drawings. Pencil marks are tiny grains of colour on a canvas. They disappear on reload.</p>
-  <div class="playground">
-  <div class="desk">
-    <div><span class="sr">Ryvex</span><span class="word" aria-hidden="true">{{word}}</span></div>
-    <canvas class="drawing" aria-hidden="true"></canvas>
-    <ul class="pencils" aria-label="Pencils to draw on the page">{{pencils}}</ul>
-  </div>
-
-  <ul class="toys" aria-label="Pieces of the projects">{{toys}}
-  </ul>
-    <p class="says" role="status"></p>
-  </div>
-</section>
 <section class="about" id="about" aria-labelledby="about-name">
   <h2 id="about-name">About me</h2>
   <div>
@@ -199,7 +146,7 @@
     <p class="who">I’m open to ERP and Dynamics 365 F&amp;O internships and junior roles.</p>
     <p class="go"><a class="button" href="https://www.linkedin.com/in/1alamfaiz/">Message me on LinkedIn</a><a class="plain" href="https://github.com/faizalam70806">GitHub</a><a class="plain" href="https://x.com/Ryvex786">X</a></p>
   </div>
-  <p class="credit">Luffy is a character from One Piece by Eiichiro Oda. This is a fan’s personal page, not an official one, with artwork adapted from my pencil sketch.</p>
+  <p class="credit">Luffy is a character from One Piece by Eiichiro Oda. This is a fan’s personal page, not an official one, and the drawings are made for it.</p>
   <div class="sea" aria-hidden="true"><i class="sun"></i><i class="wave back"></i><div class="sail"><i class="ship"></i></div><i class="wave front"></i></div>
 </footer>
 
@@ -215,4 +162,3 @@
 <script type="application/json" id="answers">{{answers}}</script>
 </body>
 </html>
-

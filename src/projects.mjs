@@ -1,7 +1,12 @@
+// Every fact here comes from the README of the project. `number` is a real one from it.
 const GH = 'https://github.com/faizalam70806/';
 
-// Display order on the bounty board. Demo URLs are shared with the project index.
-export const posters = ['xforge', 'studio', 'racing', 'station', 'ryvex', 'update', 'tennis', 'snake'];
+export const sheets = [
+  { name: 'XFORGE++', href: '#xforge', art: 'forge', number: '743', of: 'snippets match the real X++ compiler', tilt: -5, tape: 'red' },
+  { name: 'XFORGE Studio', href: '#studio', art: 'tables', number: '6,023', of: 'F&O tables to explore', tilt: 4, tape: 'blue' },
+  { name: 'Late deliveries', href: '#late', art: 'ship', number: '22', of: 'offline checks pass, for an X++ extension', tilt: 3.5, tape: 'orange' },
+  { name: 'Air leaks', href: '#leaks', art: 'tank', number: '2 of 2', of: 'test leaks caught, with 5 false alarms', tilt: -3, tape: 'violet' },
+];
 
 export const xforge = {
   live: 'https://faizalam70806.github.io/xforge/',
@@ -13,4 +18,3 @@ export const xforge = {
     { id: 'debug', title: 'Debug', text: 'F10 goes through the program line by line, and each value that changes lights up.', alt: 'The debugger has stopped at the loop. The Variables view shows total 7.5, marked as changed, and cup 3.' },
   ],
 };
-

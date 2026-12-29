@@ -3,7 +3,7 @@ import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promi
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
-import { posters, xforge } from './src/projects.mjs';
+import { sheets, xforge } from './src/projects.mjs';
 import { studio, process as steps, pair, all, skills, peek, coins } from './src/more.mjs';
 import { toys, answers } from './src/play.mjs';
 import { mark, icon } from './src/art.mjs';
@@ -17,19 +17,13 @@ const safe = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').r
 
 const word = LETTERS.map(([c, , w], i) => `<span class="colour" style="--w:${w};--i:${i}"><img class="letter" src="img/letter-${c}.webp" width="${w * 6}" height="480" alt="" draggable="false" fetchpriority="high"></span>`).join('');
 const pencils = Object.keys(PENCILS).map((c) => `<li><button type="button" class="pencil" data-colour="${PENCILS[c]}" aria-pressed="false" aria-label="${c[0].toUpperCase() + c.slice(1)} pencil"><img src="img/pencil-${c}.webp" width="80" height="380" alt="" draggable="false"></button></li>`).join('');
-const demos = all.flatMap(group => group.rows).filter(project => project.live);
-const sheets = posters.map(art => demos.find(p => peek[p.name] === art));
-if (sheets.includes(undefined) || new Set(sheets).size !== demos.length || sheets.length !== demos.length)
-  throw new Error('Each live project must have one poster');
 const sheet = (p, i) => `
-      <li style="--tilt:${[-2,1.5,-1.5,2][i % 4]}deg;--i:${i % 4}">
-        <a class="sheet" href="${safe(p.live)}" draggable="false" aria-label="Launch ${safe(p.name)} live demo">
-          <span class="wanted">Wanted</span>
-          <img src="img/bounty-${peek[p.name]}.webp" width="480" height="320" alt="" draggable="false">
-          <span class="name">${safe(p.name)}</span>
-          <span class="demo">Live demo ↗</span>
-        </a>
-      </li>`;
+      <li style="--tilt:${p.tilt}deg;--i:${i};--tape:var(--${p.tape})"><a class="sheet" href="${safe(p.href)}" draggable="false">
+        <span class="wanted" aria-hidden="true">Wanted</span>
+        <img src="img/sheet-${p.art}.webp" width="480" height="320" alt="" draggable="false">
+        <span class="name">${safe(p.name)}</span>
+        <span class="fact"><b>${safe(p.number)}</b> ${safe(p.of)}</span>
+      </a></li>`;
 const tab = (s, i) => `
       <button type="button" role="tab" id="tab-${s.id}" aria-controls="panel-${s.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><span class="t">${safe(s.title)}</span><span class="d"><span>${safe(s.text)}</span></span></button>`;
 const panel = (s, i) => `
@@ -50,7 +44,7 @@ const step = (p) => `
     </li>`;
 const two = (p) => `
     <article id="${p.id}">
-      ${p.live ? `<a href="${p.live}" class="shot">${picture(p)}</a>` : `<div class="shot">${picture(p)}</div>`}
+      <div class="shot">${picture(p)}</div>
       <h3>${safe(p.name)}</h3>
       <p>${safe(p.text)}</p>
       <p class="result">${safe(p.result)}</p>
@@ -73,7 +67,7 @@ const toy = (t) => `
       <li><button type="button" class="toy" data-toy="${t.id}" data-say="${safe(t.say)}" aria-label="${safe(t.name)}">${toyArt(t.id)}</button></li>`;
 
 async function build() {
-  const parts = { count, mark, word, coins: coins.map(coin).join('') + ['hat', 'meat', 'orange', 'ball'].map((n) => `<div class="loot" data-loot="${n}" style="background-image:url(img/loot-${n}.webp)"></div>`).join(''), site: SITE, studioLive: studio.live, studioCode: studio.code, studioAlt: safe(studio.alt), process: steps.map(step).join(''), pair: pair.map(two).join(''), all: all.map(group).join(''), skills: skills.map(skill).join(''), filters, toys: toys.map(toy).join(''), answers: JSON.stringify(answers).replaceAll('<', '\\u003c'), questions: answers.map((a, i) => `<button type="button" data-answer="${i}">${safe(a.ask)}</button>`).join(''), sheets: sheets.map(sheet).join(''), pencils, tabs: xforge.steps.map(tab).join(''), panels: xforge.steps.map(panel).join(''), live: xforge.live, code: xforge.code };
+  const parts = { mark, word, coins: coins.map(coin).join('') + ['hat', 'meat', 'orange', 'ball'].map((n) => `<div class="loot" data-loot="${n}" style="background-image:url(img/loot-${n}.webp)"></div>`).join(''), site: SITE, studioLive: studio.live, studioCode: studio.code, studioAlt: safe(studio.alt), process: steps.map(step).join(''), pair: pair.map(two).join(''), all: all.map(group).join(''), skills: skills.map(skill).join(''), filters, toys: toys.map(toy).join(''), answers: JSON.stringify(answers).replaceAll('<', '\\u003c'), questions: answers.map((a, i) => `<button type="button" data-answer="${i}">${safe(a.ask)}</button>`).join(''), sheets: sheets.map(sheet).join(''), pencils, tabs: xforge.steps.map(tab).join(''), panels: xforge.steps.map(panel).join(''), live: xforge.live, code: xforge.code };
   const html = (await readFile(join(root, 'src/index.html'), 'utf8')).replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!(key in parts)) throw new Error(`index.html asks for {{${key}}}, which nobody makes`);
     return parts[key];
@@ -120,4 +114,3 @@ if (process.argv.includes('--serve')) {
     res.writeHead(body ? 200 : 404, { 'content-type': types[extname(file)] ?? 'text/plain', 'cache-control': 'no-store' }).end(body || 'Not found');
   }).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}`));
 }
-
